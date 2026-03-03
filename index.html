@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tech Demo Guide | Mattress Sales</title>
+  <style>
+    :root {
+      --primary: #1e3a5f;
+      --accent: #e8b44a;
+      --success: #2ecc71;
+      --cool: #00bcd4;
+      --dark: #2c3e50;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: linear-gradient(135deg, #1e3a5f 0%, #2c3e50 100%);
+      min-height: 100vh;
+      padding: 20px;
+    }
+    .container { max-width: 500px; margin: 0 auto; }
+    .header {
+      text-align: center;
+      color: white;
+      margin-bottom: 20px;
+    }
+    .header h1 { font-size: 1.6rem; margin-bottom: 5px; }
+    .header p { opacity: 0.8; font-size: 0.9rem; }
+    
+    .demo-card {
+      background: white;
+      border-radius: 16px;
+      padding: 20px;
+      margin-bottom: 16px;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+    }
+    
+    .demo-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+    .demo-icon {
+      width: 50px;
+      height: 50px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+    }
+    .demo-icon.cool { background: linear-gradient(135deg, #e0f7fa 0%, #80deea 100%); }
+    .demo-icon.support { background: linear-gradient(135deg, #e8f5e9 0%, #a5d6a7 100%); }
+    .demo-icon.comfort { background: linear-gradient(135deg, #fff8e1 0%, #ffecb3 100%); }
+    .demo-icon.motion { background: linear-gradient(135deg, #f3e5f5 0%, #ce93d8 100%); }
+    
+    .demo-title { font-size: 1.1rem; font-weight: 700; color: var(--dark); }
+    .demo-subtitle { font-size: 0.8rem; color: #666; }
+    
+    .demo-section {
+      background: #f8f9fa;
+      border-radius: 10px;
+      padding: 14px;
+      margin-bottom: 10px;
+    }
+    .demo-section-title {
+      font-weight: 700;
+      color: var(--primary);
+      font-size: 0.85rem;
+      margin-bottom: 8px;
+    }
+    .demo-step {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+    .step-number {
+      width: 24px;
+      height: 24px;
+      background: var(--accent);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 0.8rem;
+      flex-shrink: 0;
+    }
+    .step-text { font-size: 0.9rem; color: #555; line-height: 1.4; }
+    
+    .talk-track {
+      background: #e3f2fd;
+      border-left: 4px solid var(--cool);
+      padding: 12px;
+      border-radius: 0 8px 8px 0;
+      margin-top: 10px;
+    }
+    .talk-track-label {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      color: var(--cool);
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+    .talk-track-text {
+      font-size: 0.9rem;
+      color: #1565c0;
+      font-style: italic;
+      line-height: 1.4;
+    }
+    
+    .feature-pill {
+      display: inline-block;
+      background: var(--primary);
+      color: white;
+      padding: 4px 10px;
+      border-radius: 20px;
+      font-size: 0.75rem;
+      margin-right: 6px;
+      margin-bottom: 6px;
+    }
+    
+    .comparison-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+      font-size: 0.85rem;
+    }
+    .comparison-table th, .comparison-table td {
+      padding: 8px;
+      text-align: left;
+      border-bottom: 1px solid #eee;
+    }
+    .comparison-table th { color: #888; font-weight: 600; }
+    .check { color: var(--success); font-weight: 700; }
+    .cross { color: #ccc; }
+    
+    .quick-ref {
+      background: #fff8e1;
+      border: 2px solid var(--accent);
+      border-radius: 10px;
+      padding: 14px;
+      margin-top: 10px;
+    }
+    .quick-ref-title {
+      font-weight: 700;
+      color: var(--dark);
+      margin-bottom: 8px;
+      font-size: 0.9rem;
+    }
+    .quick-ref-item {
+      font-size: 0.85rem;
+      color: #555;
+      margin-bottom: 4px;
+      padding-left: 16px;
+      position: relative;
+    }
+    .quick-ref-item::before {
+      content: '→';
+      position: absolute;
+      left: 0;
+      color: var(--accent);
+    }
+    
+    .tip {
+      background: #e8f5e9;
+      border-left: 4px solid var(--success);
+      padding: 12px;
+      border-radius: 0 8px 8px 0;
+      margin-top: 12px;
+      font-size: 0.85rem;
+      color: #2e7d32;
+    }
+    
+    .category-tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 16px;
+      overflow-x: auto;
+      padding-bottom: 5px;
+    }
+    .cat-tab {
+      padding: 10px 16px;
+      border: none;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      background: rgba(255,255,255,0.2);
+      color: white;
+    }
+    .cat-tab.active {
+      background: var(--accent);
+      color: var(--dark);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>🔬 Tech Demo Guide</h1>
+      <p>Interactive demonstrations customers can FEEL</p>
+    </div>
+
+    <div class="category-tabs">
+      <button class="cat-tab active" onclick="showDemo('cooling')">❄️ Cooling</button>
+      <button class="cat-tab" onclick="showDemo('support')">💪 Support</button>
+      <button class="cat-tab" onclick="showDemo('comfort')">☁️ Comfort</button>
+      <button class="cat-tab" onclick="showDemo('motion')">🌊 Motion</button>
+    </div>
+
+    <!-- COOLING DEMOS -->
+    <div id="cooling" class="demo-content">
+      <div class="demo-card">
+        <div class="demo-header">
+          <div class="demo-icon cool">❄️</div>
+          <div>
+            <div class="demo-title">Gel Memory Foam</div>
+            <div class="demo-subtitle">Pulls heat away from body</div>
+          </div>
+        </div>
+        
+        <div class="demo-section">
+          <div class="demo-section-title">👆 How to Demo</div>
+          <div class="demo-step">
+            <div class="step-number">1</div>
+            <div class="step-text">Press palm firmly into the mattress for 10 seconds</div>
+          </div>
+          <div class="demo-step">
+            <div class="step-number">2</div>
+            <div class="step-text">Quickly lift hand — customer sees/impressions fade fast</div>
+          </div>
+          <div class="demo-step">
+            <div class="step-number">3</div>
+            <div class="step-text">Press again and ask "Feel how quickly it responds? That's gel."</div>
+          </div>
+        </div>
+        
+        <div class="talk-track">
+          <div class="talk-track-label">🗣️ Say This</div>
+          <div class="talk-track-text">"Press down hard, count to 10, now quick — look at that. Most memory foams leave a dent for minutes. This gel-infused foam bounces back instantly. That means it won't trap your body heat all night."</div>
+        </div>
+      </div>
+
+      <div class="demo-card">
+        <div class="demo-header">
+          <div class="demo-icon cool">🌬️</div>
+          <div>
+            <div class="demo-title">Airflow Technology</div>
+            <div class="demo-subtitle">Breathable cover + coil ventilation</div>
+          </div>
+        </div>
+        
+        <div class="demo-section">
+          <div class="demo-section-title">👆 How to Demo</div>
+          <div class="demo-step">
+            <div class="step-number">1</div>
+            <div class="step-text">Point out the breathable fabric cover</div>
+          </div>
+          <div class="demo-step">
+            <div class="step-number">2</div>
+            <div class="step-text">Show the coil edges — explain air circulates through</div>
+          </div>
+          <div class="demo-step">
+            <div class="step-number">3</div>
+            <div class="step-text">Blow into the side of mattress to show air passes through</div>
+          </div>
+        </div>
+        
+        <div class="talk-track">
+          <div class="talk-track-label">🗣️ Say This</div>
+          <div class="talk-track-text">"See these coils? They're designed for airflow. When you lie down, your body heat gets pushed out through the sides. That's why hot sleepers love this — it actually breathes."</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SUPPORT DEMOS -->
+    <div id="support" class="demo-content" style="display:none;">
+      <div class="demo-card">
+        <div class="demo-header">
+          <div class="demo-icon support">🔄</div>
+          <div>
+            <div class="demo-title">Pocketed Coils</div>
+            <div class="demo-subtitle">Independent coil response</div>
+          </div>
+        </div>
+        
+        <div class="demo-section">
+          <div class="demo-section-title">👆 How to Demo</div>
+          <div class="demo-step">
+            <div class="step-number">1</div>
+            <div class="step-text">Have customer lie down full on mattress</div>
+          </div>
+          <div class="demo-step">
+            <div class="step-number">2</div>
+            <div class="step-text">Push down on one side — other side stays still</div>
+          </div>
+          <div class="demo-step">
+            <div class="step-number">3</div>
+            <div class="step-text">"Your partner could be jumping on the other side and you wouldn't feel a thing."</div>
+          </div>
+        </div>
+        
+        <div class="talk-track">
+          <div class="talk-track-label">🗣️ Say This</div>
+          <div class="talk-track-text">"Feel how when I push here, it doesn't move over there? Each coil is wrapped individually. That means when your partner shifts, you don't feel it. No more getting woken up."</div>
+        </div>
+        
+        <table class="comparison-table">
+          <tr><th>Feature</th><th>Individual Coils</th><th>Traditional</th></tr>
+          <tr><td>Motion transfer</td><td class="check">✓ Minimal</td><td class="cross">✗ High</td></tr>
+          <tr><td>Edge support</td><td class="check">✓ Strong</td><td class="cross">✗ Weak</td></tr>
+          <tr><td>Durability</td><td class="check">✓ 10+ yrs</td><td class="cross">✗ 5-7 yrs</td></tr>
+        </table>
+      </div>
+    </div>
+
+    <!-- COMFORT DEMOS -->
+    <div id="comfort" class="demo-content" style="display:none;">
+      <div class="demo-card">
+        <div class="demo-header">
+          <div class="demo-icon comfort">🖐️</div>
+          <div>
+            <div class="demo-title">Pressure Relief</div>
+            <div class="demo-subtitle">Memory foam conforms to body</div>
+          </div>
+        </div>
+        
+        <div class="demo-section">
+          <div class="demo-section-title">👆 How to Demo</div>
+          <div class="demo-step">
+            <div class="step-number">1</div>
+            <div class="step-text">Have customer press elbow firmly into mattress</div>
+          </div>
+          <div class="demo-step">
+            <div class="step-number">2</div>
+            <div class="step-text">Ask: "Feel how it cups your elbow? No pressure point?"</div>
+          </div>
+          <div class="demo-step">
+            <div class="step-number">3</div>
+            <div class="step-text">Compare to a traditional mattress next to it</div>
+          </div>
+        </div>
+        
+        <div class="talk-track">
+          <div class="talk-track-label">🗣️ Say This</div>
+          <div class="talk-track-text">"That pressure you feel in your shoulder right now — that's what causes morning stiffness. This foam distributes your weight so evenly there's no pressure points. Wake up pain-free."</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MOTION DEMOS -->
+    <div id="motion" class="demo-content" style="display:none;">
+      <div class="demo-card">
+        <div class="demo-header">
+          <div class="demo-icon motion">💤</div>
+          <div>
+            <div class="demo-title">Zero Motion Transfer</div>
+            <div class="demo-subtitle">For couples who disturb each other</div>
+          </div>
+        </div>
+        
+        <div class="demo-section">
+          <div class="demo-section-title">👆 How to Demo</div>
+          <div class="demo-step">
+            <div class="step-number">1</div>
+            <div class="step-text">Customer lies on their back</div>
+          </div>
+          <div class="demo-step">
+            <div class="step-number">2</div>
+            <div class="step-text">Push down hard on their shoulder, ask if they feel it</div>
+          </div>
+          <div class="demo-step">
+            <div class="step-number">3</div>
+            <div class="step-text">"Now imagine that's your partner getting up for the bathroom..."</div>
+          </div>
+        </div>
+        
+        <div class="quick-ref">
+          <div class="quick-ref-title">🎯 Key Benefits to Mention</div>
+          <div class="quick-ref-item">Don't wake up when partner shifts</div>
+          <div class="quick-ref-item">Don't feel them get up early</div>
+          <div class="quick-ref-item">Both sleep deeper, longer</div>
+          <div class="quick-ref-item">Fewer arguments about sleep disruption</div>
+        </div>
+        
+        <div class="tip">
+          💡 <strong>Best for:</strong> Couples, light sleepers, anyone who complains partner disturbs them
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    function showDemo(category) {
+      document.querySelectorAll('.demo-content').forEach(d => d.style.display = 'none');
+      document.getElementById(category).style.display = 'block';
+      document.querySelectorAll('.cat-tab').forEach(t => t.classList.remove('active'));
+      event.target.classList.add('active');
+    }
+  </script>
+</body>
+</html>
